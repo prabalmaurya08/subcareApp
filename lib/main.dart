@@ -2,12 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'package:get/get.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'controller/theme_controller.dart';
 import 'core/app_pages.dart';
 import 'core/app_theme.dart';
 
-void main() {
+void main()async {
   WidgetsFlutterBinding.ensureInitialized();
+  await MobileAds.instance.initialize();
+
+// final configuration = RequestConfiguration(
+//   testDeviceIds: ['815A0CF712B1B272C50C77FCC9FCE02B'],
+// );
+
+// MobileAds.instance.updateRequestConfiguration(configuration);
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,

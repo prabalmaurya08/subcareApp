@@ -1,10 +1,10 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:subcare/core/app_strings.dart';
 import 'package:subcare/views/auth/auth_screen.dart';
-
+import 'package:subcare/views/home_screen.dart';
 
 class SplashView extends StatefulWidget {
   const SplashView({super.key});
@@ -176,8 +176,15 @@ class _SubcareSplashScreenState extends State<SplashView>
     _onSplashComplete();
   }
 
-  void _onSplashComplete() {
-    Get.to(() => AuthScreen());
+  Future<void> _onSplashComplete() async {
+    final prefs = await SharedPreferences.getInstance();
+    final token = prefs.getString('auth_token');
+
+    if (token != null && token.isNotEmpty) {
+      Get.offAll(() => HomeScreen());
+    } else {
+      Get.offAll(() => const AuthScreen());
+    }
   }
 
   @override
@@ -229,9 +236,9 @@ class _SubcareSplashScreenState extends State<SplashView>
                   const SizedBox(height: 32),
 
                   // Brand name
-                 // _buildBrandName(),
+                  // _buildBrandName(),
 
-                 // const SizedBox(height: 10),
+                  // const SizedBox(height: 10),
 
                   // Tagline
                   _buildTagline(),
@@ -482,11 +489,11 @@ class _SubcareSplashScreenState extends State<SplashView>
         builder: (_, child) =>
             Opacity(opacity: _taglineOpacity.value * 0.5, child: child),
         child: Text(
-          'v1.0.0',
+          'A PrabalStudios Product',
           textAlign: TextAlign.center,
           style: TextStyle(
             fontSize: 11,
-            color: Colors.white.withOpacity(0.3),
+            color: Colors.white.withOpacity(0.9),
             letterSpacing: 1.5,
           ),
         ),

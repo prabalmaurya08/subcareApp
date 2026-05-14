@@ -7,6 +7,11 @@ import 'package:flutter/material.dart';
 class AppColors {
   AppColors._();
 
+
+
+
+
+
   /// 🎯 BRAND
   static const Color primary = Color(0xFF5480E5);
   static const Color secondary = Color(0xFFCABCF5);

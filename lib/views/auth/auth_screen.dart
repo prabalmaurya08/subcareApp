@@ -438,12 +438,37 @@ class _AuthScreenState extends State<AuthScreen> with TickerProviderStateMixin {
               error: _c.emailError,
               keyboardType: TextInputType.emailAddress,
               textInputAction: TextInputAction.next,
-              onSubmitted: (_) => _c.passwordFocus.requestFocus(),
+              onSubmitted: (_) => _c.isRegister
+                  ? _c.phoneFocus.requestFocus()
+                  : _c.passwordFocus.requestFocus(),
+            ),
+
+            // Phone (register only)
+            AnimatedSize(
+              duration: const Duration(milliseconds: 320),
+              curve: Curves.easeInOutCubic,
+              child: _c.isRegister
+                  ? Column(
+                      children: [
+                        const SizedBox(height: 14),
+                        _buildField(
+                          controller: _c.phoneCtrl,
+                          focusNode: _c.phoneFocus,
+                          isFocused: _c.isPhoneFocused,
+                          hint: 'Phone number',
+                          icon: Icons.phone_outlined,
+                          error: _c.phoneError,
+                          keyboardType: TextInputType.phone,
+                          textInputAction: TextInputAction.next,
+                          onSubmitted: (_) => _c.passwordFocus.requestFocus(),
+                        ),
+                      ],
+                    )
+                  : const SizedBox.shrink(),
             ),
 
             const SizedBox(height: 14),
 
-   
             _buildField(
               controller: _c.passwordCtrl,
               focusNode: _c.passwordFocus,
@@ -459,12 +484,6 @@ class _AuthScreenState extends State<AuthScreen> with TickerProviderStateMixin {
                   : TextInputAction.done,
               onSubmitted: (_) =>
                   _c.isRegister ? _c.confirmFocus.requestFocus() : _c.login(),
-            ),
-            ElevatedButton(
-              onPressed: () {
-                Get.to(() => HomeScreen());
-              },
-              child: Text("Skip"),
             ),
 
             // Confirm password (register only)

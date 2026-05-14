@@ -1,0 +1,1 @@
+ /Users/prabal/Desktop/FlutterDev/subcare/.dart_tool/flutter_build/5fc237767f4a5ee1104518a3b84e1513/native_assets.json: 
