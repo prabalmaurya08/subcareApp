@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:subcare/core/app_strings.dart';
 import 'package:subcare/views/auth/auth_screen.dart';
 import 'package:subcare/views/home_screen.dart';
+import 'package:subcare/views/payment/payment_screen.dart';
 
 class SplashView extends StatefulWidget {
   const SplashView({super.key});
@@ -177,14 +178,15 @@ class _SubcareSplashScreenState extends State<SplashView>
   }
 
   Future<void> _onSplashComplete() async {
-    final prefs = await SharedPreferences.getInstance();
-    final token = prefs.getString('auth_token');
+    Get.to(() => PaymentTestScreen());
+    // final prefs = await SharedPreferences.getInstance();
+    // final token = prefs.getString('auth_token');
 
-    if (token != null && token.isNotEmpty) {
-      Get.offAll(() => HomeScreen());
-    } else {
-      Get.offAll(() => const AuthScreen());
-    }
+    // if (token != null && token.isNotEmpty) {
+    //   Get.offAll(() => HomeScreen());
+    // } else {
+    //   Get.offAll(() => const AuthScreen());
+    // }
   }
 
   @override

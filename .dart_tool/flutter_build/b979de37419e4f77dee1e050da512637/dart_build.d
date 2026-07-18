@@ -1,0 +1,1 @@
+ /Users/prabal/Desktop/FlutterDev/subcare/.dart_tool/flutter_build/b979de37419e4f77dee1e050da512637/dart_build_result.json:  /Users/prabal/Desktop/FlutterDev/subcare/.dart_tool/package_config.json /Users/prabal/Desktop/FlutterDev/subcare/pubspec.yaml /Users/prabal/development/flutter/bin/cache/dart-sdk/version

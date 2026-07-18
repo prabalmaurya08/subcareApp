@@ -1,6 +1,6 @@
-
 import 'package:get/get.dart';
 import 'package:subcare/views/home_screen.dart';
+import 'package:subcare/views/payment/payment_screen.dart';
 
 import '../views/auth/splash_view.dart';
 import 'app_routes.dart';
@@ -17,13 +17,7 @@ class AppPages {
       transition: Transition.fade,
     ),
 
-    GetPage(
-      name: Routes.MAINSCREEN,
-      page: () => HomeScreen(),
-      
-    ),
-
-
+    GetPage(name: Routes.MAINSCREEN, page: () => HomeScreen()),
+   
   ];
 }
-
